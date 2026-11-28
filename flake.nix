@@ -32,6 +32,14 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    anthropic-skills = {
+      url = "github:anthropics/skills";
+      flake = false;
+    };
+    pi-skills = {
+      url = "github:badlogic/pi-skills";
+      flake = false;
+    };
   };
   outputs = inputs: let
     hostFile = dir: ./hosts/${dir}/configuration.nix;

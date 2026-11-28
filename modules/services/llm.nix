@@ -96,12 +96,12 @@
       srcHash = lib.mkOption {
         type = lib.types.str;
         description = "SHA256 hash for the llama.cpp source at the given version.";
-        default = "sha256-l6l6JIlIVTaVC6xh5M4fRHFtXsweQuugtkNTWHcZZF4=";
+        default = "sha256-6LqtpfqTAbYUr/wPPBAM/dXHv3LDTg+1A81k/cFcAjY=";
       };
       npmDepsHash = lib.mkOption {
         type = lib.types.str;
         description = "SHA256 hash for the llama.cpp WebUI npm dependencies.";
-        default = "sha256-a17M+L3nLdRnN6WMB6imPFmwqG2g8uv+gwN0XTAUrf8=";
+        default = "sha256-XLtEZsSFdk+2SyfXzBp8HQ2e27PQPpDCn1YjePU1/9w=";
       };
       modelsDir = lib.mkOption {
         type = lib.types.str;
@@ -196,6 +196,7 @@
         description = "Extra arguments prepended to every model's command line.";
       };
     };
+
     config = lib.mkIf cfg.enable (let
       effectiveModels = lib.filterAttrs (_: v: v.enable) cfg.models;
     in {
@@ -205,6 +206,7 @@
           message = "services.llm.enable is true but no models are defined in services.llm.models.";
         }
       ];
+
       systemd.services = lib.genAttrs (lib.attrNames effectiveModels) (name: let
         m = effectiveModels.${name};
         cmd = lib.concatStringsSep " " ([

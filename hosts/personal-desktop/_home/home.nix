@@ -44,6 +44,13 @@
     # Video
     yt-dlp
     ffmpeg
+    gst_all_1.gstreamer
+    gst_all_1.gstreamer.out
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-rs
+    v4l-utils
 
     # Audio
     pavucontrol
@@ -64,7 +71,6 @@
 
     # Coding
     pkgs-unstable.claude-code
-    pkgs-unstable.opencode
     pkgs-unstable.pi-coding-agent
 
     # Emulator
@@ -73,23 +79,6 @@
     # 3D Printing
     prusa-slicer
   ];
-
-  home.file.".config/opencode/opencode.json".text = builtins.toJSON {
-    "$schema" = "https://opencode.ai/config.json";
-    provider."llama.cpp" = {
-      npm = "@ai-sdk/openai-compatible";
-      name = "llama-server (local)";
-      options.baseURL = "http://127.0.0.1:8080/v1";
-      models."qwen27b-q5-mtp" = {
-        name = "Qwen3 27B Q5 MTP (local)";
-        limit = {
-          context = 32768;
-          output = 8192;
-        };
-      };
-    };
-    model = "llama.cpp/qwen27b-q5-mtp";
-  };
 
   home.file.".pi/agent/models.json".text = builtins.toJSON {
     providers."llama-cpp" = {
@@ -118,6 +107,13 @@
   home.file.".pi/agent/settings.json".text = builtins.toJSON {
     defaultProvider = "llama-cpp";
     defaultModel = "qwen27b-q5-mtp";
+    skills = [
+      "${inputs.anthropic-skills}/skills"
+      "${inputs.pi-skills}"
+    ];
+    extensions = [
+      "${pkgs-unstable.pi-coding-agent}/lib/node_modules/pi-monorepo/examples/extensions/plan-mode"
+    ];
   };
 
   home.sessionVariables = {
