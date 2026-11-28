@@ -24,6 +24,9 @@
         combinedSdk
         pkgs.nuget-to-json
       ] ++ cfg.extraPackages;
+      environment.extraInit = ''
+        export PATH="$HOME/.dotnet/tools:$PATH"
+      '';
       environment.sessionVariables = {
         DOTNET_ROOT = "${combinedSdk}";
         DOTNET_CLI_TELEMETRY_OPTOUT = "1";

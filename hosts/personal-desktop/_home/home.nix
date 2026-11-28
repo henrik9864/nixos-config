@@ -70,7 +70,6 @@
     libreoffice
 
     # Coding
-    pkgs-unstable.claude-code
     pkgs-unstable.pi-coding-agent
 
     # Emulator
@@ -138,6 +137,44 @@
     gtk4.extraConfig = {
       gtk-application-prefer-dark-theme = 1;
       gtk-tooltip-timeout = 0;
+    };
+  };
+
+  programs.claude-code = {
+    enable = true;
+    package = pkgs-unstable.claude-code;
+    mcpServers = {
+      nixos = {
+        command = "${pkgs-unstable.mcp-nixos}/bin/mcp-nixos";
+      };
+      microsoft-learn = {
+        type = "http";
+        url = "https://learn.microsoft.com/api/mcp";
+      };
+    };
+    lspServers = {
+      nix = {
+        command = "${pkgs-unstable.nixd}/bin/nixd";
+        extensionToLanguage.".nix" = "nix";
+      };
+      cpp = {
+        command = "${pkgs.clang-tools}/bin/clangd";
+        args = ["--background-index"];
+        extensionToLanguage = {
+          ".c" = "c";
+          ".h" = "c";
+          ".cpp" = "cpp";
+          ".cc" = "cpp";
+          ".cxx" = "cpp";
+          ".hpp" = "cpp";
+          ".hh" = "cpp";
+        };
+      };
+      csharp = {
+        command = "${pkgs-unstable.roslyn-ls}/bin/Microsoft.CodeAnalysis.LanguageServer";
+        args = ["--stdio" "--autoLoadProjects"];
+        extensionToLanguage.".cs" = "csharp";
+      };
     };
   };
 

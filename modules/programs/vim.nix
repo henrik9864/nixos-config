@@ -62,6 +62,11 @@
 
         keymaps = keymaps;
 
+        files."ftplugin/cs.lua".opts = {
+          shiftwidth = 4;
+          tabstop = 4;
+        };
+
         plugins.lualine = {
           enable = true;
           settings.sections.lualine_x = [
@@ -169,14 +174,6 @@
                 };
               };
               diagnostic = {
-                "[d" = {
-                  action = "goto_prev";
-                  desc = "Previous diagnostic";
-                };
-                "]d" = {
-                  action = "goto_next";
-                  desc = "Next diagnostic";
-                };
                 "<leader>ld" = {
                   action = "open_float";
                   desc = "Line diagnostics";
@@ -300,6 +297,8 @@
               "--stdio",
               "--clientProcessId",
               tostring(vim.uv.os_getpid()),
+              "--extensionLogDirectory",
+              vim.fs.joinpath(vim.fn.stdpath("log"), "roslyn"),
             },
             settings = {
               ["csharp|background_analysis"] = {

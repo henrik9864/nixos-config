@@ -48,7 +48,7 @@ in {
     # To use this cache on other machines, add to their configuration:
     #   nix.settings.substituters = [ "http://192.168.10.62:5000" ];
     #   nix.settings.trusted-public-keys = [ "<contents of /etc/harmonia/public-key>" ];
-    services.harmonia = {
+    services.harmonia.cache = {
       enable = true;
       signKeyPaths = ["/etc/harmonia/secret-key"];
       settings.bind = "0.0.0.0:5000";
