@@ -20,6 +20,8 @@
     add-zsh-hook precmd _nix_shell_prompt
     setopt prompt_subst
     PROMPT="\''${_nix_shell_indicator}$PROMPT"
+
+    gri() { git rebase -i "HEAD~''${1:-1}"; }
   '';
 
   aliases = {
@@ -37,7 +39,6 @@
     gll = "git log --oneline --graph --decorate --all";
     gundo = "git reset HEAD~1 --mixed";
     gnah = "git reset --hard && git clean -fd";
-    gri = "git rebase -i HEAD~";
     gwip = "git add -A && git commit -m 'WIP'";
     gcfix = "git commit --fixup";
   };

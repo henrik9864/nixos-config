@@ -15,7 +15,6 @@ in {
     boot.loader.efi.canTouchEfiVariables = true;
 
     networking.hostName = "nixos-build";
-    networking.networkmanager.enable = true;
 
     system.sshKeys.enable = true;
     system.nixCache.enable = true;

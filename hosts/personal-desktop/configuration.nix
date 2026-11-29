@@ -22,10 +22,10 @@ in {
       nixos.gaming
       nixos.llm
       nixos.openWebui
-      nixos.searxng
       nixos.networkStorage
       nixos.dotnet
       nixos.remoteBuild
+      nixos.nixCache
       nixos.sshKeys
       nixos.deploy
       ./hardware-configuration.nix
@@ -38,6 +38,8 @@ in {
     nix.settings.experimental-features = ["pipe-operators"];
 
     nixpkgs.config.allowUnfree = true;
+
+    system.nixCache.enable = true;
 
     system.remoteBuild = {
       enable = true;
@@ -67,9 +69,6 @@ in {
         enable = true;
         pkiBundle = "/var/lib/sbctl";
       };
-      initrd.availableKernelModules = [
-        "sd_mod"
-      ];
     };
 
     # Networking
@@ -116,10 +115,8 @@ in {
     # System packages
     environment.systemPackages = [
       pkgs.fastfetch
-      pkgs.alejandra
       pkgs.gcc
       pkgs.file
-      pkgs.ripgrep
       pkgs.sbctl
     ];
 
@@ -229,7 +226,6 @@ in {
     };
 
     services.openWebui.enable = false;
-    services.searxng.enable = true;
     services.gaming = {
       enable = true;
       extraUsers = ["henrik"];
@@ -246,11 +242,13 @@ in {
     fileSystems."/mnt/storage" = {
       device = "/dev/disk/by-uuid/9CF4C5D4F4C5B136";
       fsType = "ntfs";
+      options = ["nofail"];
     };
 
     fileSystems."/mnt/old" = {
       device = "/dev/disk/by-uuid/0886AA3186AA1F66";
       fsType = "ntfs";
+      options = ["nofail"];
     };
 
     system.stateVersion = "25.11";

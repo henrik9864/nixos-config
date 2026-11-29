@@ -48,12 +48,6 @@
         };
 
         extraPackages = with pkgs-unstable; [
-          nixd
-          alejandra
-          statix
-          deadnix
-          fd
-          ripgrep
           lazygit
           claude-agent-acp
           prettierd
@@ -147,6 +141,7 @@
             servers = {
               nixd = {
                 enable = true;
+                package = null;
                 extraOptions.flags.debounce_text_changes = 300;
               };
               clangd.enable = true;

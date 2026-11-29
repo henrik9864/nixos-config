@@ -11,10 +11,11 @@
     # Nix tooling
     home-manager
     nix-search-tv
-    nixd
+    pkgs-unstable.nixd
     nixfmt
-    statix
-    deadnix
+    pkgs-unstable.statix
+    pkgs-unstable.deadnix
+    pkgs-unstable.alejandra
 
     # Fonts
     nerd-fonts.jetbrains-mono
@@ -31,7 +32,8 @@
     btop
     ncdu
     tree
-    fd
+    pkgs-unstable.fd
+    pkgs-unstable.ripgrep
     tio
     ydotool
     unzip
@@ -234,7 +236,7 @@
     settings = {
       background_opacity = "0.85";
       cursor_trail = 1;
-      cursor_trail_devay = "0.1 0.4";
+      cursor_trail_decay = "0.1 0.4";
       remember_window_size = "no";
     };
     extraConfig = ''

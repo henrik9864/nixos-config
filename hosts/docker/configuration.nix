@@ -28,8 +28,6 @@ in {
       gateway = "192.168.10.1";
     };
 
-    networking.networkmanager.enable = true;
-
     time.timeZone = "Europe/Oslo";
 
     users.users.henrik = {

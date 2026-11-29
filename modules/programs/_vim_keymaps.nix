@@ -88,7 +88,7 @@
     options = { silent = true; desc = "Find files"; };
   }
   {
-    key = "<leader>g";
+    key = "<leader>gl";
     mode = ["n"];
     action = ":Telescope live_grep<CR>";
     options = { silent = true; desc = "Grep project"; };
@@ -344,7 +344,7 @@
     options = { silent = true; desc = "@ run macro (Norwegian keyboard)"; };
   }
   {
-    key = "ææ";
+    key = "ÆÆ";
     mode = ["n"];
     action = "@@";
     options = { silent = true; desc = "@@ repeat last macro (Norwegian keyboard)"; };

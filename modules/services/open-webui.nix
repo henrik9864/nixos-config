@@ -2,6 +2,8 @@
 {
   flake.modules.nixos.openWebui = { config, lib, pkgs, pkgs-unstable ? pkgs, ... }: let
     cfg = config.services.openWebui;
+    llmModels = config.services.llm.models;
+    enabledModelNames = lib.attrNames (lib.filterAttrs (_: m: m.enable) llmModels);
   in {
     options.services.openWebui = {
       enable = lib.mkEnableOption "Open WebUI service";
@@ -10,6 +12,12 @@
         default = pkgs-unstable.open-webui;
         defaultText = lib.literalMD "`pkgs-unstable.open-webui`";
         description = "The open-webui package to use.";
+      };
+      model = lib.mkOption {
+        type = lib.types.str;
+        default = lib.head (enabledModelNames ++ [ "" ]);
+        defaultText = lib.literalMD "the first enabled entry in `services.llm.models`";
+        description = "Name of the `services.llm.models` entry Open WebUI talks to.";
       };
       host = lib.mkOption {
         type = lib.types.str;
@@ -35,16 +43,16 @@
     config = lib.mkIf cfg.enable {
       assertions = [
         { assertion = config.services.llm.enable; message = "services.openWebui requires services.llm"; }
+        {
+          assertion = builtins.elem cfg.model enabledModelNames;
+          message = "services.openWebui.model '${cfg.model}' is not an enabled services.llm.models entry";
+        }
       ];
       systemd.services.open-webui = {
         description = "Open WebUI";
         wantedBy = [ "multi-user.target" ];
-        after =
-          [ "network.target" "llama-cpp.service" ]
-          ++ lib.optional config.services.searxng.enable "searxng.service";
-        wants =
-          [ "llama-cpp.service" ]
-          ++ lib.optional config.services.searxng.enable "searxng.service";
+        after = [ "network.target" "${cfg.model}.service" ];
+        wants = [ "${cfg.model}.service" ];
         serviceConfig = {
           ExecStart = "${cfg.package}/bin/open-webui serve --host ${cfg.host} --port ${toString cfg.port}";
           Environment =
@@ -56,13 +64,8 @@
               "TIKTOKEN_CACHE_DIR=${cfg.dataDir}/tiktoken-cache"
               "NLTK_DATA=${cfg.dataDir}/nltk"
               "ENABLE_OLLAMA_API=false"
-              "OPENAI_API_BASE_URL=http://${config.services.llm.host}:${toString config.services.llm.models.qwen27b-mtp.port}/v1"
+              "OPENAI_API_BASE_URL=http://${config.services.llm.host}:${toString (llmModels.${cfg.model}.port or 0)}/v1"
               "OPENAI_API_KEY=sk-dummy"
-            ]
-            ++ lib.optionals config.services.searxng.enable [
-              "ENABLE_RAG_WEB_SEARCH=true"
-              "RAG_WEB_SEARCH_ENGINE=searxng"
-              "SEARXNG_QUERY_URL=http://${config.services.searxng.host}:${toString config.services.searxng.port}/search?q=<query>&format=json"
             ]
             ++ lib.mapAttrsToList (n: v: "${n}=${v}") cfg.extraEnv;
           Restart = "on-failure";

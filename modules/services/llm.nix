@@ -205,6 +205,12 @@
           assertion = effectiveModels != {};
           message = "services.llm.enable is true but no models are defined in services.llm.models.";
         }
+        (let
+          ports = lib.mapAttrsToList (_: m: m.port) effectiveModels;
+        in {
+          assertion = lib.length ports == lib.length (lib.unique ports);
+          message = "services.llm: enabled models share a port: ${lib.concatStringsSep ", " (lib.mapAttrsToList (n: m: "${n}=${toString m.port}") effectiveModels)}";
+        })
       ];
 
       systemd.services = lib.genAttrs (lib.attrNames effectiveModels) (name: let
@@ -241,6 +247,7 @@
         description = "llama.cpp server for '${name}'";
         wantedBy = ["multi-user.target"];
         after = ["network.target"];
+        unitConfig.RequiresMountsFor = cfg.modelsDir;
         serviceConfig = {
           ExecStart = cmd;
           Restart = "on-failure";
