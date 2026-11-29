@@ -194,6 +194,20 @@
     options = { silent = true; desc = "Claude Code ACP chat"; };
   }
 
+  # Markdown
+  {
+    key = "<leader>mr";
+    mode = ["n"];
+    action = ":RenderMarkdown toggle<CR>";
+    options = { silent = true; desc = "Toggle markdown rendering"; };
+  }
+  {
+    key = "<leader>mp";
+    mode = ["n"];
+    action = ":MarkdownPreviewToggle<CR>";
+    options = { silent = true; desc = "Toggle markdown browser preview"; };
+  }
+
   # Split resize
   {
     key = "<C-Left>";

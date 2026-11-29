@@ -56,6 +56,7 @@
           ripgrep
           lazygit
           claude-agent-acp
+          prettierd
         ];
 
         dependencies.roslyn_ls.package = pkgs-unstable.roslyn-ls;
@@ -65,6 +66,14 @@
         files."ftplugin/cs.lua".opts = {
           shiftwidth = 4;
           tabstop = 4;
+        };
+
+        files."ftplugin/markdown.lua".opts = {
+          wrap = true;
+          linebreak = true;
+          breakindent = true;
+          spell = true;
+          conceallevel = 2;
         };
 
         plugins.lualine = {
@@ -141,6 +150,7 @@
                 extraOptions.flags.debounce_text_changes = 300;
               };
               clangd.enable = true;
+              marksman.enable = true;
             };
             keymaps = {
               lspBuf = {
@@ -216,7 +226,10 @@
           conform-nvim = {
             enable = true;
             settings = {
-              formatters_by_ft.nix = ["alejandra"];
+              formatters_by_ft = {
+                nix = ["alejandra"];
+                markdown = ["prettierd"];
+              };
               # Format on save; falls back to the LSP formatter (clangd,
               # roslyn, ...) for filetypes without an explicit entry.
               format_on_save = {
@@ -245,6 +258,13 @@
               };
             };
           };
+
+          render-markdown = {
+            enable = true;
+            settings.file_types = ["markdown" "codecompanion"];
+          };
+
+          markdown-preview.enable = true;
 
           toggleterm = {
             enable = true;
