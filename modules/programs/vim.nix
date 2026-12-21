@@ -361,7 +361,7 @@
                       chat_url = "/v1/chat/completions",
                     },
                     schema = {
-                      model = { default = "Qwen3.8-27B-Q5_K_S" },
+                      model = { default = "Muse-Glimmer-1.5-30B-INT4-Q4_K" },
                     },
                     opts = { tools = true },
                   })

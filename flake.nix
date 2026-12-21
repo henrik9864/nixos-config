@@ -32,6 +32,10 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hengine = {
+      url = "git+file:///home/henrik/projects/henginev6";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
     anthropic-skills = {
       url = "github:anthropics/skills";

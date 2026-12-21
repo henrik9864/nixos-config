@@ -53,7 +53,10 @@ in {
 
     boot.kernel.sysctl."fs.inotify.max_user_watches" = 1048576;
 
-    nixpkgs.overlays = [inputs.nix-cachyos-kernel.overlays.default];
+    nixpkgs.overlays = [
+      inputs.nix-cachyos-kernel.overlays.default
+      inputs.hengine.overlays.default
+    ];
 
     # Boot
     boot = {
@@ -171,11 +174,28 @@ in {
       common = {
         extraArgs = [
           "--jinja"
-          "--cache-type-k q4_0"
-          "--cache-type-v q4_0"
         ];
       };
       models = {
+        glimmer = {
+          path = "muse/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf";
+          port = 8080;
+          contextSize = 131072;
+          batchSize = 2048;
+          ubatchSize = 2048;
+          flashAttn = true;
+          kvCacheType = "f16";
+          draft = {
+            enable = true;
+            path = "muse/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf";
+            type = "draft-dflash2";
+            draftTokens = 6;
+          };
+          extraArgs = [
+            "--parallel 1"
+          ];
+        };
+
         qwen27b-mtp = {
           enable = false;
           path = "qwen/Qwen3.6-27B-UD-Q4_K_XL-MTP.gguf";
@@ -184,6 +204,7 @@ in {
           batchSize = 512;
           ubatchSize = 512;
           flashAttn = true;
+          kvCacheType = "q4_0";
           mtp = {
             enable = true;
             draftTokens = 2;
@@ -201,6 +222,7 @@ in {
           batchSize = 512;
           ubatchSize = 512;
           flashAttn = true;
+          kvCacheType = "q4_0";
           mtp = {
             enable = true;
             draftTokens = 2;
@@ -211,13 +233,14 @@ in {
         };
 
         qwen38-q5 = {
-          enable = true;
+          enable = false;
           path = "qwen/Qwen3.8-27B-Q5_K_S.gguf";
           port = 8080;
           contextSize = 32768 * 4;
           batchSize = 2048;
           ubatchSize = 512;
           flashAttn = true;
+          kvCacheType = "q4_0";
           extraArgs = [
             "--parallel 1"
           ];

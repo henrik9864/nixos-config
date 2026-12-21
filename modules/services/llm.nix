@@ -168,6 +168,34 @@
               default = true;
               description = "Enable thinking/reasoning mode (--reasoning-budget -1). Set to false to disable (--reasoning-budget 0).";
             };
+            kvCacheType = lib.mkOption {
+              type = lib.types.nullOr (lib.types.enum ["f32" "f16" "bf16" "q8_0" "q5_1" "q5_0" "q4_1" "q4_0" "iq4_nl"]);
+              default = null;
+              description = "KV cache quantization for both K and V. null keeps llama.cpp's default.";
+            };
+            draft = {
+              enable = lib.mkEnableOption "speculative decoding with a separate draft model";
+              path = lib.mkOption {
+                type = lib.types.str;
+                description = "Draft model filename, relative to modelsDir.";
+              };
+              type = lib.mkOption {
+                type = lib.types.str;
+                default = "draft-simple";
+                example = "draft-dflash2";
+                description = "Value passed to --spec-type.";
+              };
+              draftTokens = lib.mkOption {
+                type = lib.types.int;
+                default = 6;
+                description = "Maximum speculative draft tokens per step.";
+              };
+              gpuLayers = lib.mkOption {
+                type = lib.types.int;
+                default = 99;
+                description = "Number of draft model layers to offload to GPU.";
+              };
+            };
             mtp = {
               enable = lib.mkEnableOption "MTP speculative decoding";
               draftTokens = lib.mkOption {
@@ -201,6 +229,10 @@
           assertion = effectiveModels != {};
           message = "services.llm.enable is true but no models are defined in services.llm.models.";
         }
+        {
+          assertion = lib.all (m: !(m.draft.enable && m.mtp.enable)) (lib.attrValues effectiveModels);
+          message = "services.llm: draft.enable and mtp.enable are mutually exclusive on a model.";
+        }
         (let
           ports = lib.mapAttrsToList (_: m: m.port) effectiveModels;
         in {
@@ -232,6 +264,16 @@
               then "-1"
               else "0"
             }"
+          ]
+          ++ lib.optionals (m.kvCacheType != null) [
+            "--cache-type-k ${m.kvCacheType}"
+            "--cache-type-v ${m.kvCacheType}"
+          ]
+          ++ lib.optionals m.draft.enable [
+            "--model-draft ${cfg.modelsDir}/${m.draft.path}"
+            "--n-gpu-layers-draft ${toString m.draft.gpuLayers}"
+            "--spec-type ${m.draft.type}"
+            "--spec-draft-n-max ${toString m.draft.draftTokens}"
           ]
           ++ lib.optionals m.mtp.enable [
             "--spec-type draft-mtp"

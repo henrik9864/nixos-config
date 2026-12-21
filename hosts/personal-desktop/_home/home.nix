@@ -8,6 +8,8 @@
   home.homeDirectory = "/home/henrik";
 
   home.packages = with pkgs; [
+    imagemanip
+
     # Nix tooling
     home-manager
     nix-search-tv
@@ -88,11 +90,11 @@
       apiKey = "dummy";
       models = [
         {
-          id = "qwen27b-q5-mtp";
-          name = "Qwen3 27B Q5 MTP (local)";
+          id = "glimmer";
+          name = "Muse Glimmer 1.5 30B DFlash (local)";
           reasoning = false;
           input = ["text"];
-          contextWindow = 32768 * 4;
+          contextWindow = 131072;
           maxTokens = 8192;
           cost = {
             input = 0;
@@ -107,7 +109,7 @@
 
   home.file.".pi/agent/settings.json".text = builtins.toJSON {
     defaultProvider = "llama-cpp";
-    defaultModel = "qwen27b-q5-mtp";
+    defaultModel = "glimmer";
     skills = [
       "${inputs.anthropic-skills}/skills"
       "${inputs.pi-skills}"
