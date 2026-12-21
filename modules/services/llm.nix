@@ -77,11 +77,7 @@
       }).overrideAttrs (oldAttrs: {
         version = cfg.version;
         src = llmSrc;
-        npmDeps = pkgs.fetchNpmDeps {
-          src = llmSrc;
-          sourceRoot = "source/tools/ui";
-          hash = cfg.npmDepsHash;
-        };
+        npmDepsHash = cfg.npmDepsHash;
         cmakeFlags = (oldAttrs.cmakeFlags or []) ++ ["-DGGML_NATIVE=OFF"] ++ backendCmakeFlags;
         doCheck = false;
       });
@@ -90,18 +86,18 @@
       enable = lib.mkEnableOption "Local LLM service(s) via llama.cpp";
       version = lib.mkOption {
         type = lib.types.str;
-        default = "0.9.0";
+        default = "1.1.1";
         description = "Llama-cpp release version.";
       };
       srcHash = lib.mkOption {
         type = lib.types.str;
         description = "SHA256 hash for the llama.cpp source at the given version.";
-        default = "sha256-6LqtpfqTAbYUr/wPPBAM/dXHv3LDTg+1A81k/cFcAjY=";
+        default = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
       };
       npmDepsHash = lib.mkOption {
         type = lib.types.str;
         description = "SHA256 hash for the llama.cpp WebUI npm dependencies.";
-        default = "sha256-XLtEZsSFdk+2SyfXzBp8HQ2e27PQPpDCn1YjePU1/9w=";
+        default = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
       };
       modelsDir = lib.mkOption {
         type = lib.types.str;
