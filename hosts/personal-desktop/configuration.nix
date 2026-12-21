@@ -196,42 +196,6 @@ in {
           ];
         };
 
-        qwen27b-mtp = {
-          enable = false;
-          path = "qwen/Qwen3.6-27B-UD-Q4_K_XL-MTP.gguf";
-          port = 8080;
-          contextSize = 32768;
-          batchSize = 512;
-          ubatchSize = 512;
-          flashAttn = true;
-          kvCacheType = "q4_0";
-          mtp = {
-            enable = true;
-            draftTokens = 2;
-          };
-          extraArgs = [
-            "--parallel 1"
-          ];
-        };
-
-        qwen27b-q5-mtp = {
-          enable = false;
-          path = "qwen/Qwen3.6-27B-UD-Q5_K_XL-MTP.gguf";
-          port = 8080;
-          contextSize = 32768;
-          batchSize = 512;
-          ubatchSize = 512;
-          flashAttn = true;
-          kvCacheType = "q4_0";
-          mtp = {
-            enable = true;
-            draftTokens = 2;
-          };
-          extraArgs = [
-            "--parallel 1"
-          ];
-        };
-
         qwen38-q5 = {
           enable = false;
           path = "qwen/Qwen3.8-27B-Q5_K_S.gguf";
