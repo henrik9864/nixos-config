@@ -1,6 +1,6 @@
 { inputs, ... }: {
   flake.modules.nixos.hyprland =
-    { config, pkgs, pkgs-unstable ? pkgs, ... }:
+    { config, pkgs, pkgs-heavy ? pkgs, ... }:
     {
       services.xserver.videoDrivers = [ "nvidia" ];
 
@@ -14,7 +14,7 @@
         open = true;
         modesetting.enable = true;
         nvidiaSettings = true;
-        package = (pkgs-unstable.linuxPackagesFor config.boot.kernelPackages.kernel).nvidiaPackages.latest;
+        package = (pkgs-heavy.linuxPackagesFor config.boot.kernelPackages.kernel).nvidiaPackages.latest;
         powerManagement.enable = true;
       };
       hardware.graphics.enable = true;

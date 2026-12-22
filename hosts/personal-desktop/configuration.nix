@@ -35,7 +35,16 @@ in {
       config.allowUnfree = true;
     };
 
-    nix.settings.experimental-features = ["pipe-operators"];
+    _module.args.pkgs-heavy = import inputs.nixpkgs-heavy {
+      system = "x86_64-linux";
+      config.allowUnfree = true;
+    };
+
+    nix.settings = {
+      experimental-features = ["pipe-operators"];
+      substituters = ["https://cache.lantian.pub/lantian"];
+      trusted-public-keys = ["lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="];
+    };
 
     nixpkgs.config.allowUnfree = true;
 
@@ -54,7 +63,7 @@ in {
     boot.kernel.sysctl."fs.inotify.max_user_watches" = 1048576;
 
     nixpkgs.overlays = [
-      inputs.nix-cachyos-kernel.overlays.default
+      inputs.nix-cachyos-kernel.overlays.pinned
       inputs.hengine.overlays.default
     ];
 

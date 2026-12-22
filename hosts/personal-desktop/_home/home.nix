@@ -119,6 +119,14 @@
     ];
   };
 
+  home.file.".pi/agent/mcp.json".text = builtins.toJSON {
+    mcpServers.nixos = {
+      command = "${pkgs-unstable.mcp-nixos}/bin/mcp-nixos";
+      description = "Query NixOS, Home Manager, nixpkgs packages, flakes, and NixOS wiki/docs.";
+      exposure = "direct";
+    };
+  };
+
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";

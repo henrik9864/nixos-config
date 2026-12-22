@@ -3,7 +3,7 @@
     config,
     lib,
     pkgs,
-    pkgs-unstable ? pkgs,
+    pkgs-heavy ? pkgs,
     ...
   }: let
     cfg = config.services.llm;
@@ -70,7 +70,7 @@
     };
 
     pkg =
-      (pkgs-unstable.llama-cpp.override {
+      (pkgs-heavy.llama-cpp.override {
         cudaSupport = cfg.acceleration == "cuda";
         rocmSupport = cfg.acceleration == "rocm";
         vulkanSupport = cfg.acceleration == "vulkan";

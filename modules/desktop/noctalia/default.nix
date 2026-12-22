@@ -4,6 +4,11 @@
     services.upower.enable = true;
     services.power-profiles-daemon.enable = true;
 
+    nix.settings = {
+      extra-substituters = ["https://noctalia.cachix.org"];
+      extra-trusted-public-keys = ["noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="];
+    };
+
     home-manager.users.henrik = {
       imports = [inputs.noctalia.homeModules.default];
       systemd.user.services.noctalia.Service.KillMode = "process";
