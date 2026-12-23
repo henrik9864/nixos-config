@@ -56,6 +56,23 @@
       default = true;
       description = "Start the VM when the VM host boots";
     };
+    backup = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Include the VM in the VM host's scheduled backups";
+      };
+      interval = lib.mkOption {
+        type = lib.types.str;
+        default = "weekly";
+        description = "How often to back up the VM (systemd calendar format)";
+      };
+      keep = lib.mkOption {
+        type = lib.types.ints.positive;
+        default = 3;
+        description = "Number of backups to keep per disk";
+      };
+    };
   };
 in {
   flake.modules.nixos.vm = {

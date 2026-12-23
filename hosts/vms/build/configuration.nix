@@ -31,7 +31,7 @@ in {
 
     system.vm = {
       enable = true;
-      memory = 16000;
+      memory = 8192;
       cores = 16;
       firmware = "uefi";
       disks = [{volume = "vm-200-disk-0";}];

@@ -228,11 +228,11 @@
         "rev": "f014439d219f6a7937dc052e230467e0ecc627fe",
         "revCount": 29,
         "type": "git",
-        "url": "file:///home/henrik/projects/henginev6"
+        "url": "http://nixos-git:3000/henrik/henginev6.git"
       },
       "original": {
         "type": "git",
-        "url": "file:///home/henrik/projects/henginev6"
+        "url": "http://nixos-git:3000/henrik/henginev6.git"
       }
     },
     "home-manager": {

@@ -35,7 +35,7 @@
     };
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     hengine = {
-      url = "git+file:///home/henrik/projects/henginev6";
+      url = "git+http://nixos-git:3000/henrik/henginev6.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     anthropic-skills = {

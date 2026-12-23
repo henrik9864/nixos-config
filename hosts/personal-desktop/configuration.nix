@@ -221,7 +221,7 @@ in {
       };
     };
 
-    services.openWebui.enable = false;
+    services.openWebui.enable = true;
     services.gaming = {
       enable = true;
       extraUsers = ["henrik"];
