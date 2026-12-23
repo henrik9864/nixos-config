@@ -11,12 +11,12 @@
   services.lvm.boot.thin.enable = true;
 
   fileSystems."/" = {
-    device = "/dev/mapper/pve-root";
+    device = "/dev/mapper/pve-nixos";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/nvme0n1p2";
+    device = "/dev/disk/by-uuid/7833-A5AF";
     fsType = "vfat";
     options = ["fmask=0077" "dmask=0077"];
   };

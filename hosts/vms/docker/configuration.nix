@@ -7,6 +7,7 @@ in {
       nixos.sshKeys
       nixos.nixCache
       nixos.ip
+      nixos.vm
       nixos.docker
       nixos.zsh
       ./hardware-configuration.nix
@@ -23,9 +24,17 @@ in {
 
     system.ip = {
       enable = true;
-      interface = "ens18";
+      interface = "lan0";
+      macAddress = "bc:24:11:3f:a0:40";
       address = "192.168.10.61";
       gateway = "192.168.10.1";
+    };
+
+    system.vm = {
+      enable = true;
+      memory = 6000;
+      cores = 8;
+      disks = [{volume = "vm-104-disk-0";}];
     };
 
     time.timeZone = "Europe/Oslo";

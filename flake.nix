@@ -21,6 +21,10 @@
     hyprland = {
       url = "github:hyprwm/Hyprland/v0.55.2";
     };
+    nixvirt = {
+      url = "github:AshleyYakeley/NixVirt/v0.6.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,7 +38,6 @@
       url = "git+file:///home/henrik/projects/henginev6";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
     anthropic-skills = {
       url = "github:anthropics/skills";
       flake = false;
@@ -45,10 +48,11 @@
     };
   };
   outputs = inputs: let
-    hostFile = dir: ./hosts/${dir}/configuration.nix;
-    hosts = builtins.filter (dir: builtins.pathExists (hostFile dir)) (builtins.attrNames (builtins.readDir ./hosts));
+    hostFiles = root:
+      builtins.filter builtins.pathExists
+      (map (dir: root + "/${dir}/configuration.nix") (builtins.attrNames (builtins.readDir root)));
   in
     inputs.flake-parts.lib.mkFlake {inherit inputs;} {
-      imports = [(inputs.import-tree ./modules)] ++ map hostFile hosts;
+      imports = [(inputs.import-tree ./modules)] ++ hostFiles ./hosts ++ hostFiles ./hosts/vms;
     };
 }

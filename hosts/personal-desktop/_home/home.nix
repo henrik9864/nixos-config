@@ -154,7 +154,11 @@
 
   programs.claude-code = {
     enable = true;
-    package = pkgs-unstable.claude-code;
+    # TODO: remove this override (and claude-code-manifest.json) once nixpkgs-unstable ships claude-code >= 2.1.354 (Opus 5.6 support)
+    package =
+      (pkgs-unstable.claude-code.override {
+        manifest = pkgs.lib.importJSON ./claude-code-manifest.json;
+      }).overrideAttrs {preferLocalBuild = true;};
     mcpServers = {
       nixos = {
         command = "${pkgs-unstable.mcp-nixos}/bin/mcp-nixos";
@@ -162,6 +166,12 @@
       microsoft-learn = {
         type = "http";
         url = "https://learn.microsoft.com/api/mcp";
+      };
+      # The running Hengine editor (started with --mcp), which writes the headers file
+      hengine = {
+        type = "http";
+        url = "http://127.0.0.1:8017/mcp";
+        headersHelper = "cat ~/.local/state/hengine/editor-mcp-headers.json";
       };
     };
     lspServers = {
