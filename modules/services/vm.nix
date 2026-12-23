@@ -79,6 +79,7 @@ in {
       ];
       system.vm.macAddress = lib.mkDefault config.system.ip.macAddress;
       services.qemuGuest.enable = true;
+      boot.kernelParams = ["console=tty0" "console=ttyS0,115200"];
     };
   };
 
@@ -276,9 +277,16 @@ in {
 
       users.users = lib.genAttrs cfg.admins (_: {extraGroups = ["libvirtd"];});
 
+      environment.systemPackages = [pkgs.libvirt-dbus];
+
       services.cockpit = {
         enable = true;
         openFirewall = true;
+        allowed-origins = map (host: "https://${host}:${toString config.services.cockpit.port}") [
+          config.system.ip.address
+          config.networking.hostName
+          (lib.removePrefix "nixos-" config.networking.hostName)
+        ];
         plugins = [pkgs.cockpit-machines];
       };
 
